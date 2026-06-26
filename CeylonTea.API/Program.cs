@@ -1,5 +1,6 @@
 using CeylonTea.API.Data.Seeders;
 using CeylonTea.API.Extensions;
+using CeylonTea.API.Middleware;
 using Serilog;
 
 Log.Logger = new LoggerConfiguration()
@@ -40,6 +41,7 @@ try
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers();
+    app.UseMiddleware<ExceptionHandlingMiddleware>();
 
     // Seed database
     using (var scope = app.Services.CreateScope())
