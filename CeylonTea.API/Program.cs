@@ -24,9 +24,13 @@ try
     builder.Services.AddDatabase(builder.Configuration);
     builder.Services.AddIdentityConfiguration();
     builder.Services.AddJwtAuthentication(builder.Configuration);
-    builder.Services.AddControllers();
+    builder.Services.AddControllers().AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNameCaseInsensitive = true;
+    });
     builder.Services.AddOpenApi();
     builder.Services.AddApplicationServices();
+    builder.Services.AddCorsConfiguration();
 
     var app = builder.Build();
 
@@ -38,6 +42,7 @@ try
 
     app.UseSerilogRequestLogging();
     app.UseHttpsRedirection();
+    app.UseCors("DevelopmentPolicy");
     app.UseAuthentication();
     app.UseAuthorization();
     app.MapControllers();

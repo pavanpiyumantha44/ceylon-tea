@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using CeylonTea.API.Models.DTOs;
 using CeylonTea.API.Models.DTOs.Auth;
 using CeylonTea.API.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -21,7 +22,7 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Login([FromBody] LoginRequest request)
     {
         var response = await _authService.LoginAsync(request);
-        return Ok(response);
+        return Ok(ApiResponse<AuthResponse>.Ok(response, "Login successful."));
     }
 
     [HttpPost("register")]
@@ -29,14 +30,14 @@ public class AuthController : ControllerBase
     public async Task<IActionResult> Register([FromBody] RegisterRequest request)
     {
         var response = await _authService.RegisterAsync(request);
-        return Created(string.Empty, response);
+        return StatusCode(201, ApiResponse<AuthResponse>.Ok(response, "User registered successfully."));
     }
 
     [HttpPost("refresh")]
     public async Task<IActionResult> Refresh([FromBody] RefreshTokenRequest request)
     {
         var response = await _authService.RefreshTokenAsync(request);
-        return Ok(response);
+        return Ok(ApiResponse<AuthResponse>.Ok(response, "Token refreshed successfully."));
     }
 
     [HttpPost("logout")]
@@ -47,6 +48,6 @@ public class AuthController : ControllerBase
             ?? throw new UnauthorizedAccessException("Invalid token.");
 
         await _authService.LogoutAsync(userId);
-        return NoContent();
+        return Ok(ApiResponse<string>.Ok(null, "Logged out successfully."));
     }
 }
