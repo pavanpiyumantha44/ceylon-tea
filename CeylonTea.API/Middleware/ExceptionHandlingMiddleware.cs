@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using CeylonTea.API.Models.DTOs;
 
 namespace CeylonTea.API.Middleware;
 
@@ -40,11 +41,7 @@ public class ExceptionHandlingMiddleware
         context.Response.ContentType = "application/json";
         context.Response.StatusCode = (int)statusCode;
 
-        var response = new
-        {
-            statusCode = (int)statusCode,
-            message
-        };
+        var response = ApiResponse<object>.Fail(message);
 
         var json = JsonSerializer.Serialize(response, new JsonSerializerOptions
         {
